@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007555">
+<meta name="description" content="Cari beasiswa, lowongan kerja, magang, kompetisi dan pelatihan di Indonesia. Simpan pilihan dan pantau pendaftaranmu.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://boards-api.greenhouse.io; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Darfin Peluang | Jelajahi peluang Indonesia</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="main.css">
+<link rel="preload" as="font" href="jakarta.woff2" type="font/woff2" crossorigin>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#jelajah"><img src="icon.svg" width="38" height="38" alt="">Darfin <span>Peluang</span></a>
+<nav aria-label="Utama">
+<a href="#jelajah" data-icon="compass">Jelajahi</a>
+<a href="#tersimpan" data-icon="bookmark">Tersimpan</a>
+<a href="#lamaran" data-icon="folder">Lamaran</a>
+</nav>
+<div class="actions"><button id="theme" aria-label="Ganti tema" title="Ganti tema"></button>
+<button id="prefs" data-icon="user">Preferensi</button></div>
+</div></header>
+<main class="wrap">
+<section id="hero">
+<img src="peluang.webp" width="2021" height="778" alt="" fetchpriority="high">
+<div class="copy">
+<h1>Temukan <em>peluangmu.</em></h1>
+<p>Beasiswa, karier, dan pelatihan di seluruh Indonesia.</p>
+</div>
+<form id="search" role="search">
+<label data-icon="search"><input type="search" id="query" placeholder="Cari peluang atau penyelenggara" aria-label="Cari peluang atau penyelenggara"></label>
+<label data-icon="pin"><select id="place" aria-label="Lokasi"><option value="">Semua lokasi</option></select></label>
+<button class="primary">Cari</button>
+</form>
+</section>
+<div id="categories" role="group" aria-label="Kategori"></div>
+<div class="tools">
+<div><h2 id="heading">Pilihan untukmu</h2><span id="count" aria-live="polite"></span></div>
+<div class="actions">
+<label data-icon="sort" id="sortLabel"><select id="sort" aria-label="Urutkan peluang"><option value="fit">Rekomendasi</option><option value="date">Tenggat terdekat</option><option value="name">Nama A–Z</option></select></label>
+<button id="filters" data-icon="filter">Filter</button>
+</div></div>
+<div id="active"></div>
+<div id="results"><p>Memuat peluang…</p></div>
+<p id="sync" role="status"></p>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<div role="status" id="toast"></div>
+</body></html>
