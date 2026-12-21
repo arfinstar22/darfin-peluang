@@ -7,11 +7,13 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/res/drawable-nodpi" "$out/classes" "$out/assets"
 cp dist/icon.png "$out/res/drawable-nodpi/"
+cp -R android/res/. "$out/res/"
+cp dist/* "$out/assets/"
 "$tools/aapt2" compile --dir "$out/res" -o "$out/res.zip"
-"$tools/aapt2" link -I "$jar" --manifest android/AndroidManifest.xml -A "$out/assets" -o "$out/app.apk" "$out/res.zip"
+"$tools/aapt2" link -I "$jar" --manifest android/AndroidManifest.xml --java "$out" -A "$out/assets" -o "$out/app.apk" "$out/res.zip"
 compiler=(javac)
 if [[ -n "${ECJ:-}" ]]; then compiler=(java -jar "$ECJ" -proc:none); fi
-"${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar" -d "$out/classes" android/MainActivity.java
+"${compiler[@]}" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar" -d "$out/classes" android/MainActivity.java "$out/id/darfin/peluang/R.java"
 "$tools/d8" --lib "$jar" --min-api 26 --output "$out" "$out"/classes/id/darfin/peluang/*.class
 (cd "$out" && zip -q app.apk classes.dex)
 "$tools/zipalign" -f -p 4 "$out/app.apk" "$out/aligned.apk"
