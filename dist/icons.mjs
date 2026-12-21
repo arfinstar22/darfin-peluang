@@ -1,4 +1,7 @@
 const icons={
+ map:'<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/>',
+ compare:'<rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/>',
+ list:'<path d="M10 6h11m-11 6h11m-11 6h11M2 5l2 2 3-4m-5 8 2 2 3-4m-5 8 2 2 3-4"/>',
  compass:'<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4z"/>',
  bookmark:'<path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z"/>',
  folder:'<path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM3 10h18"/>',

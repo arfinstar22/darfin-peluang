@@ -52,3 +52,10 @@ Versi 1.0.0, 21 Desember 2026. Pengujian pada Chrome desktop dan pratinjau respo
 - R29 PASS. Mint, hijau tua dan putih dengan warna semantik per kategori.
 - R30 PASS. Identitas kustom dan komposisi mandiri.
 - R31 PASS. Alasan visual di bagian sebelumnya.
+
+## Versi 2.0.0, 21 Desember 2026
+
+- Chrome desktop serta pratinjau 360, 390 dan 520 piksel. Kategori menggunakan baris yang dapat digeser. Navigasi ponsel berada di bawah.
+- Uji Baubau menghasilkan pilihan untuk memperluas ke Sulawesi Tenggara atau Nasional. Berhasil menyimpan pencarian dan membandingkan dua lowongan di Kendari.
+- Target pribadi 29 Desember dan progres satu dari empat tugas tetap terlihat setelah memuat ulang. Peta menampilkan 31 provinsi dengan hasil lokal saat pengujian.
+- 14 uji Node lulus. Aset APK cocok dengan dist. Tanda tangan APK lokal cocok dengan paket 1.0.0 lokal. Belum diuji di perangkat Android fisik.

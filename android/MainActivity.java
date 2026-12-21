@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 Uri u=req.getUrl();
-                if ("https".equals(u.getScheme()) && "boards-api.greenhouse.io".equals(u.getHost()) && !req.isForMainFrame()) return null;
+                if ("https".equals(u.getScheme()) && ("boards-api.greenhouse.io".equals(u.getHost()) || "api.smartrecruiters.com".equals(u.getHost())) && !req.isForMainFrame()) return null;
                 String path=u.getPath();
                 if (HOST.equals(u.getHost()) && path!=null && path.matches("/[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+")) {
                     String mime=path.endsWith(".mjs")?"text/javascript":path.endsWith(".css")?"text/css":
@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
         browser.loadUrl("https://"+HOST+"/index.html");
     }
     @Override public void onBackPressed(){
-        browser.evaluateJavascript("(function(){const d=document.querySelector('dialog[open]'); if(d){d.close();return true}return false})()",new ValueCallback<String>(){
+        browser.evaluateJavascript("(function(){const d=document.querySelector('#picker[open]')||document.querySelector('dialog[open]'); if(d){d.close();return true}return false})()",new ValueCallback<String>(){
             public void onReceiveValue(String handled) {
                 if ("true".equals(handled)) return;
                 if(browser.canGoBack()) browser.goBack(); else finish();

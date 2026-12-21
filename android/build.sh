@@ -7,7 +7,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/res/drawable-nodpi" "$out/classes" "$out/assets"
 cp dist/icon.png "$out/res/drawable-nodpi/"
-cp dist/{index.html,main.css,app.mjs,icons.mjs,catalog.mjs,core.mjs,jobs.json,icon.png,icon.svg,peluang.webp,jakarta.woff2,OFL.txt} "$out/assets/"
+cp dist/* "$out/assets/"
 "$tools/aapt2" compile --dir "$out/res" -o "$out/res.zip"
 "$tools/aapt2" link -I "$jar" --manifest android/AndroidManifest.xml -A "$out/assets" -o "$out/app.apk" "$out/res.zip"
 compiler=(javac)

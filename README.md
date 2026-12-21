@@ -9,9 +9,12 @@ Gunakan Node.js 22 untuk menjalankan `node --test`. Untuk pengembangan, jalankan
 ## Sumber dan batasan
 
 - `dist/catalog.mjs` berisi tautan dan ringkasan program yang dikurasi pada 21 Desember 2026. Perbarui entri di sana, periksa sumber, dan rilis ulang situs dan APK. Portal dan katalog bukan jaminan pendaftaran aktif.
-- Peramban menghubungi Job Board API Greenhouse untuk Xendit dan Agoda ketika dibuka atau kembali online. Hanya sebagian lokasi Indonesia dikenali. `dist/jobs.json` menjadi cadangan awal. Permintaan jaringan mengirim metadata koneksi ke penyedia terkait, tanpa mengirim minat atau lamaran.
+- Peramban mengecek Xendit dan Agoda lewat Greenhouse serta Grab, Cermati.com, Bosch, Accor, Carousell Group, AgriAku, Avery Dennison dan Louis Dreyfus Company lewat SmartRecruiters. Saat dibuka atau kembali terlihat setelah enam jam, aplikasi mencoba mengambil pembaruan. Koneksi yang kembali aktif juga memicu pemeriksaan. Salinan per sumber dipertahankan jika koneksi gagal. Berkas awal ada di dist/jobs.json dan dist/openings.json. Tanggal terbit dan status aktif dapat berbeda. Periksa ketersediaan pada situs penyedia.
+- SmartRecruiters dibatasi hingga 500 entri per penyedia dengan negara Indonesia dan lokasi kota. Deskripsi lengkap diminta saat membuka detail jika tersedia. Permintaan mengirim metadata koneksi ke penyedia terkait. Preferensi, catatan dan status tetap lokal.
+- Pilih satu dari 38 provinsi atau 514 kabupaten/kota. Entri dengan lokasi umum seperti Bandung bisa muncul pada kota dan kabupaten bernama sama. Bila hasil kosong, pengguna dapat memperluas pencarian ke provinsi atau nasional. Titik peta adalah perkiraan dari penyedia.
+- Bandingkan dua atau tiga peluang. Simpan pencarian untuk melihat hasil baru saat kembali ke Tersimpan. Buat rencana untuk mencatat target, tugas dan progres di Lamaran. Aplikasi tidak mengirim notifikasi latar belakang.
 - Tenggat memakai tanggal WIB dan disembunyikan dari pencarian setelah lewat. Jam penutupan harus diperiksa pada sumber. Tombol Google Kalender membuka formulir berisi judul, tautan, dan tanggal. Pengguna mengatur pengingat lalu menyimpan sendiri.
-- Profil mengurutkan sesuai kategori (+4), lokasi (+2), dan kecocokan kata (+3). Tidak ada pemrosesan atau pengiriman lamaran. Status dipilih pengguna sendiri.
+- Profil mengurutkan sesuai kategori (+4), lokasi (+5), dan kecocokan kata (+3). Tidak ada pemrosesan atau pengiriman lamaran. Status dipilih pengguna sendiri.
 
 ## Android
 
@@ -20,3 +23,5 @@ Android SDK Platform 35, build-tools 35.0.0, JDK 17 dan zip diperlukan. Dengan A
 Kunci uji dibuat otomatis di build/test.jks dan tidak ada di repo. Build dari runner baru akan memiliki kunci berbeda. Untuk distribusi berkelanjutan gunakan keystore tetap milik penerbit, tentukan KEYSTORE dan SIGN_PASS melalui lingkungan privat, dan naikkan versionCode. Jangan commit kunci. Gunakan satu alias dan sandi kunci yang sama dengan sandi keystore.
 
 Font Plus Jakarta Sans berlisensi OFL, lihat dist/OFL.txt.
+
+Nama dan kode wilayah diolah dari [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) dengan lisensi MIT di dist/wilayah-license.txt. Garis pantai disederhanakan dari [Natural Earth](https://www.naturalearthdata.com/) skala 1:10 juta, domain publik.
